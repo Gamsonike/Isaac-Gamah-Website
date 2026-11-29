@@ -15,12 +15,36 @@ const icons: Record<E["icon"], ReactNode> = {
   lightbulb: <Lightbulb size={24} />,
 };
 
-/** Background photo and modifier class per card, keyed by expertise id. */
-const cardMedia: Record<string, { modifier: string; src: string }> = {
-  "full-stack": { modifier: "card--fullstack", src: "/images/cards/Full_stack_development.jpeg" },
-  cybersecurity: { modifier: "card--security", src: "/images/cards/cybersecurity.jpeg" },
-  infrastructure: { modifier: "card--infra", src: "/images/cards/IT_Infrastructure___Systems.jpeg" },
-  solutions: { modifier: "card--digital", src: "/images/cards/Digital_Solutions___Innovation.jpeg" },
+/** Banner image per card, keyed by expertise id. width/height are the files' intrinsic sizes (prevents layout shift). */
+const cardMedia: Record<string, { modifier: string; src: string; width: number; height: number; alt: string }> = {
+  "full-stack": {
+    modifier: "card--fullstack",
+    src: "/images/cards/Full_stack_development.jpeg",
+    width: 442,
+    height: 438,
+    alt: "Illustration of a folder of web technology tiles including HTML/CSS, JavaScript and Firebase",
+  },
+  cybersecurity: {
+    modifier: "card--security",
+    src: "/images/cards/cybersecurity.jpeg",
+    width: 473,
+    height: 473,
+    alt: "Hands typing on a laptop behind a glowing holographic padlock shield",
+  },
+  infrastructure: {
+    modifier: "card--infra",
+    src: "/images/cards/IT_Infrastructure___Systems.jpeg",
+    width: 736,
+    height: 736,
+    alt: "Network switch with glowing ethernet cables in front of a monitor showing a cloud growth chart",
+  },
+  solutions: {
+    modifier: "card--digital",
+    src: "/images/cards/Digital_Solutions___Innovation.jpeg",
+    width: 736,
+    height: 736,
+    alt: "Hand holding a glowing digital globe surrounded by business and technology icons",
+  },
 };
 
 export function Expertise() {
@@ -41,39 +65,48 @@ export function Expertise() {
             return (
               <li key={e.id}>
                 <Reveal delay={(i % 2) * 0.08} className="h-full">
-                  <article
-                    data-card={e.id}
-                    className={cn("expertise-card group h-full rounded-2xl border border-white/10 p-7 sm:p-8", media?.modifier)}
-                  >
-                    {/* Background layer: zooms on hover without moving the text. The overlay is ::after in globals.css. */}
+                  <article data-card={e.id} className={cn("expertise-card group", media?.modifier)}>
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-ice transition-transform duration-500 group-hover:scale-x-100" />
+
+                    {/* Banner: image only, never text. Tint is ::after in globals.css. */}
                     {media && (
-                      <div aria-hidden="true" className="expertise-card__media">
+                      <div className="expertise-card__banner">
                         <Image
                           src={`${basePath}${media.src}`}
-                          alt=""
-                          fill
+                          alt={media.alt}
+                          width={media.width}
+                          height={media.height}
                           loading="lazy"
                           sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
                           unoptimized={basePath !== ""}
-                          className="object-cover object-center"
+                          className="expertise-card__img"
                         />
                       </div>
                     )}
-                    <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-ice transition-transform duration-500 group-hover:scale-x-100" />
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-midnight/60 text-ice ring-1 ring-white/20 backdrop-blur-sm transition-colors duration-300 group-hover:bg-ice group-hover:text-midnight">{icons[e.icon]}</span>
-                      <span aria-hidden="true" className="font-display text-5xl font-semibold text-white/25">0{i + 1}</span>
+
+                    <div className="expertise-card__body">
+                      <div className="flex items-start justify-between gap-4">
+                        <span className="expertise-card__icon inline-flex items-center justify-center rounded-xl bg-midnight text-ice ring-4 ring-white transition-colors group-hover:bg-ice group-hover:text-midnight">
+                          {icons[e.icon]}
+                        </span>
+                        <span aria-hidden="true" className="mt-4 font-display text-5xl font-semibold text-line transition-colors group-hover:text-deep">
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-xl font-semibold text-midnight sm:text-2xl">{e.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">{e.description}</p>
+                      {/* mt-auto pins label + tags to the bottom so they line up across a row */}
+                      <div className="mt-auto pt-6">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-deep-700">{e.itemsLabel}</p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {e.items.map((it) => (
+                            <li key={it}>
+                              <Tag>{it}</Tag>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
-                    <h3 className="mt-6 text-xl font-semibold text-white sm:text-2xl">{e.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">{e.description}</p>
-                    <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-ice">{e.itemsLabel}</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {e.items.map((it) => (
-                        <li key={it}>
-                          <Tag tone="glass">{it}</Tag>
-                        </li>
-                      ))}
-                    </ul>
                   </article>
                 </Reveal>
               </li>

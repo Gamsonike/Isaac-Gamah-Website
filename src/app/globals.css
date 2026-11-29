@@ -91,70 +91,101 @@ section[id], main[id] {
   background-size: 48px 48px;
 }
 
-/* Expertise cards with photo backgrounds.
-   Tweak the overlay here: colour (RGB of brand Midnight #0B2E33) and its opacity at the top and bottom. */
+/* Expertise cards: image banner on top, white body below.
+   Tweak here: banner ratio, tint colour/opacity, radius, icon size, hover. */
 .expertise-card {
-  --card-overlay-rgb: 11 46 51;
-  --card-overlay-top: 0.55;
-  --card-overlay-bottom: 0.85;
+  --card-radius: 20px;
+  --card-banner-ratio: 2 / 1;          /* mobile: a little shorter */
+  --card-tint-rgb: 11 46 51;           /* brand Midnight #0B2E33 */
+  --card-tint-opacity: 0.18;
+  --card-img-saturate: 0.9;
+  --card-img-position: 50% 50%;        /* overridden per card below */
+  --card-icon-size: 56px;
   --card-zoom: 1.05;
   --card-lift: -4px;
   --card-transition: 0.4s ease;
 
   position: relative;
-  isolation: isolate; /* keeps the image and overlay layers inside the card */
+  display: flex;
+  flex-direction: column;
+  height: 100%;                        /* equal heights within a grid row */
   overflow: hidden;
-  background-color: var(--color-midnight); /* shows while the image loads */
-  box-shadow: 0 1px 3px rgb(11 46 51 / 0.12), 0 6px 16px -8px rgb(11 46 51 / 0.25);
+  border: 1px solid var(--color-line);
+  border-radius: var(--card-radius);
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(11 46 51 / 0.06), 0 6px 16px -8px rgb(11 46 51 / 0.12);
   transition: transform var(--card-transition), box-shadow var(--card-transition);
 }
-
-/* Image layer (behind everything) */
-.expertise-card__media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  transition: transform var(--card-transition);
-  will-change: transform;
+@media (min-width: 640px) {
+  .expertise-card { --card-banner-ratio: 16 / 9; }
 }
 
-/* Overlay layer (above the image, below the text) */
-.expertise-card::after {
+.expertise-card__banner {
+  position: relative;
+  aspect-ratio: var(--card-banner-ratio);
+  overflow: hidden;                    /* clips the zoom */
+  background: var(--color-midnight);   /* shows while the image loads */
+}
+.expertise-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--card-img-position);
+  filter: saturate(var(--card-img-saturate));
+  transition: transform var(--card-transition);
+}
+/* Brand tint to unify the four photos */
+.expertise-card__banner::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgb(var(--card-overlay-rgb) / var(--card-overlay-bottom)) 0%,
-    rgb(var(--card-overlay-rgb) / calc((var(--card-overlay-top) + var(--card-overlay-bottom)) / 2)) 55%,
-    rgb(var(--card-overlay-rgb) / var(--card-overlay-top)) 100%
-  );
+  background: rgb(var(--card-tint-rgb) / var(--card-tint-opacity));
+  mix-blend-mode: multiply;
 }
 
-.expertise-card h3,
-.expertise-card p {
-  text-shadow: 0 1px 2px rgb(7 33 37 / 0.45);
+/* Per-card focal point (keeps the subject visible when cropped to 16:9) */
+.card--fullstack { --card-img-position: 50% 50%; --card-img-saturate: 0.85; }
+.card--security  { --card-img-position: 50% 40%; }
+.card--infra     { --card-img-position: 50% 62%; }
+.card--digital   { --card-img-position: 50% 38%; }
+
+.expertise-card__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 1.75rem 1.75rem;
+}
+@media (min-width: 640px) {
+  .expertise-card__body { padding: 0 2rem 2rem; }
+}
+/* Icon straddles the banner's bottom edge */
+.expertise-card__icon {
+  position: relative;
+  z-index: 1;
+  width: var(--card-icon-size);
+  height: var(--card-icon-size);
+  margin-top: calc(var(--card-icon-size) / -2);
+  flex-shrink: 0;
 }
 
 .expertise-card:hover,
 .expertise-card:focus-within {
   transform: translateY(var(--card-lift));
-  box-shadow: 0 4px 10px rgb(11 46 51 / 0.15), 0 28px 50px -16px rgb(11 46 51 / 0.45);
+  box-shadow: 0 4px 10px rgb(11 46 51 / 0.08), 0 28px 50px -16px rgb(11 46 51 / 0.3);
 }
-.expertise-card:hover .expertise-card__media,
-.expertise-card:focus-within .expertise-card__media {
+.expertise-card:hover .expertise-card__img,
+.expertise-card:focus-within .expertise-card__img {
   transform: scale(var(--card-zoom));
 }
-
-/* Frosted tag pill for use on photos (Tag tone="glass") */
-.card-tag {
-  border: 1px solid rgb(255 255 255 / 0.28);
-  background: rgb(255 255 255 / 0.12);
-  color: #fff;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+@media (prefers-reduced-motion: reduce) {
+  .expertise-card:hover,
+  .expertise-card:focus-within,
+  .expertise-card:hover .expertise-card__img,
+  .expertise-card:focus-within .expertise-card__img {
+    transform: none;
+  }
 }
 
 .skip-link {
