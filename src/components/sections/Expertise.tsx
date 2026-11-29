@@ -86,22 +86,22 @@ export function Expertise() {
 
                     <div className="expertise-card__body">
                       <div className="flex items-start justify-between gap-4">
-                        <span className="expertise-card__icon inline-flex items-center justify-center rounded-xl bg-midnight text-ice ring-4 ring-white transition-colors group-hover:bg-ice group-hover:text-midnight">
+                        <span className="expertise-card__icon inline-flex items-center justify-center rounded-xl bg-midnight-700 text-ice ring-4 transition-colors group-hover:bg-ice group-hover:text-midnight">
                           {icons[e.icon]}
                         </span>
-                        <span aria-hidden="true" className="mt-4 font-display text-5xl font-semibold text-line transition-colors group-hover:text-deep">
+                        <span aria-hidden="true" className="mt-4 font-display text-5xl font-semibold text-white/10 transition-colors group-hover:text-white/20">
                           0{i + 1}
                         </span>
                       </div>
-                      <h3 className="mt-4 text-xl font-semibold text-midnight sm:text-2xl">{e.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">{e.description}</p>
+                      <h3 className="mt-4 text-xl font-semibold text-white sm:text-2xl">{e.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">{e.description}</p>
                       {/* mt-auto pins label + tags to the bottom so they line up across a row */}
                       <div className="mt-auto pt-6">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-deep-700">{e.itemsLabel}</p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">{e.itemsLabel}</p>
                         <ul className="mt-3 flex flex-wrap gap-2">
                           {e.items.map((it) => (
                             <li key={it}>
-                              <Tag>{it}</Tag>
+                              <Tag tone="dark">{it}</Tag>
                             </li>
                           ))}
                         </ul>

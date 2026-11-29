@@ -91,9 +91,10 @@ section[id], main[id] {
   background-size: 48px 48px;
 }
 
-/* Expertise cards: image banner on top, white body below.
-   Tweak here: banner ratio, tint colour/opacity, radius, icon size, hover. */
+/* Expertise cards: image banner on top, dark body below.
+   Tweak here: body colour, banner ratio, tint colour/opacity, radius, icon size, hover. */
 .expertise-card {
+  --card-bg: var(--color-charcoal);    /* body background (#172629) */
   --card-radius: 20px;
   --card-banner-ratio: 2 / 1;          /* mobile: a little shorter */
   --card-tint-rgb: 11 46 51;           /* brand Midnight #0B2E33 */
@@ -110,9 +111,9 @@ section[id], main[id] {
   flex-direction: column;
   height: 100%;                        /* equal heights within a grid row */
   overflow: hidden;
-  border: 1px solid var(--color-line);
+  border: 1px solid rgb(255 255 255 / 0.08);
   border-radius: var(--card-radius);
-  background: #fff;
+  background: var(--card-bg);
   box-shadow: 0 1px 3px rgb(11 46 51 / 0.06), 0 6px 16px -8px rgb(11 46 51 / 0.12);
   transition: transform var(--card-transition), box-shadow var(--card-transition);
 }
@@ -168,6 +169,7 @@ section[id], main[id] {
   height: var(--card-icon-size);
   margin-top: calc(var(--card-icon-size) / -2);
   flex-shrink: 0;
+  --tw-ring-color: var(--card-bg);     /* ring matches the body so the icon looks cut out */
 }
 
 .expertise-card:hover,
