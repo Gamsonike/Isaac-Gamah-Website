@@ -16,13 +16,15 @@ export function Reveal({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  // `initial` must be identical on server and client to avoid a hydration mismatch
+  // (which left content stuck at opacity 0). Reduced motion only changes the transition: it shows instantly.
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
