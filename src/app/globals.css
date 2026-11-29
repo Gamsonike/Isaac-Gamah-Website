@@ -91,6 +91,72 @@ section[id], main[id] {
   background-size: 48px 48px;
 }
 
+/* Expertise cards with photo backgrounds.
+   Tweak the overlay here: colour (RGB of brand Midnight #0B2E33) and its opacity at the top and bottom. */
+.expertise-card {
+  --card-overlay-rgb: 11 46 51;
+  --card-overlay-top: 0.55;
+  --card-overlay-bottom: 0.85;
+  --card-zoom: 1.05;
+  --card-lift: -4px;
+  --card-transition: 0.4s ease;
+
+  position: relative;
+  isolation: isolate; /* keeps the image and overlay layers inside the card */
+  overflow: hidden;
+  background-color: var(--color-midnight); /* shows while the image loads */
+  box-shadow: 0 1px 3px rgb(11 46 51 / 0.12), 0 6px 16px -8px rgb(11 46 51 / 0.25);
+  transition: transform var(--card-transition), box-shadow var(--card-transition);
+}
+
+/* Image layer (behind everything) */
+.expertise-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: transform var(--card-transition);
+  will-change: transform;
+}
+
+/* Overlay layer (above the image, below the text) */
+.expertise-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(var(--card-overlay-rgb) / var(--card-overlay-bottom)) 0%,
+    rgb(var(--card-overlay-rgb) / calc((var(--card-overlay-top) + var(--card-overlay-bottom)) / 2)) 55%,
+    rgb(var(--card-overlay-rgb) / var(--card-overlay-top)) 100%
+  );
+}
+
+.expertise-card h3,
+.expertise-card p {
+  text-shadow: 0 1px 2px rgb(7 33 37 / 0.45);
+}
+
+.expertise-card:hover,
+.expertise-card:focus-within {
+  transform: translateY(var(--card-lift));
+  box-shadow: 0 4px 10px rgb(11 46 51 / 0.15), 0 28px 50px -16px rgb(11 46 51 / 0.45);
+}
+.expertise-card:hover .expertise-card__media,
+.expertise-card:focus-within .expertise-card__media {
+  transform: scale(var(--card-zoom));
+}
+
+/* Frosted tag pill for use on photos (Tag tone="glass") */
+.card-tag {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

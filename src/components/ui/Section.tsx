@@ -43,14 +43,16 @@ export function SectionHeading({
   );
 }
 
-export function Tag({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
+const tagTones = {
+  light: "border border-deep/20 bg-soft text-deep-700",
+  dark: "border border-mist/30 bg-white/5 text-ice",
+  /** Frosted pill for use on photos: translucent fill, thin light border, blurred backdrop. */
+  glass: "card-tag",
+} as const;
+
+export function Tag({ children, tone = "light" }: { children: ReactNode; tone?: keyof typeof tagTones }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md px-2.5 py-1 font-mono text-xs",
-        tone === "dark" ? "border border-mist/30 bg-white/5 text-ice" : "border border-deep/20 bg-soft text-deep-700",
-      )}
-    >
+    <span className={cn("inline-flex items-center rounded-md px-2.5 py-1 font-mono text-xs", tagTones[tone])}>
       {children}
     </span>
   );
