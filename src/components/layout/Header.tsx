@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mail, Menu, X } from "lucide-react";
-import { GithubIcon } from "@/components/ui/icons";
-import { site } from "@/content/site";
+import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { navigation } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
 const sectionIds = navigation.flatMap((n) => (n.id && n.id !== "home" ? [n.id] : []));
+
+/** Desktop pills: the logo already links home and the button already goes to Contact. */
+const desktopNav = navigation.filter((n) => n.id !== "home" && n.id !== "contact");
 
 export function Header() {
   const pathname = usePathname();
@@ -64,44 +65,31 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-300",
-        scrolled || open ? "border-mist/15 bg-midnight/95 backdrop-blur" : "border-transparent bg-midnight",
+        scrolled || open
+          ? "border-mist/15 bg-midnight/95 backdrop-blur"
+          : // Over the home hero the bar is clear so the wave shows through; other pages have light backgrounds.
+            cn("border-transparent", pathname === "/" ? "bg-transparent" : "bg-midnight"),
       )}
     >
-      {/* Utility bar: white with the reference Ice Blue (#B8E3E9) kept as the accent rule and marker.
-          Ice is too pale for text on white (1.4:1), so text uses brand teals that pass WCAG AA. */}
-      <div className="hidden on-light border-b border-ice bg-white xl:block">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-10 text-xs text-deep-700">
-          <p className="flex items-center gap-3 font-mono tracking-[0.16em] text-deep">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ice ring-1 ring-deep/30" />
-            {site.tagline}
-          </p>
-          <div className="flex items-center gap-6">
-            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-midnight"><Mail size={13} aria-hidden="true" /> {site.email}</a>
-            <a href={site.socials.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-midnight"><GithubIcon className="h-3.5 w-3.5" /> GitHub</a>
-          </div>
-        </div>
-      </div>
       <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link href="/" aria-label="Isaac Gamah, home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navigation.map((item) => (
+        <ul className="hidden items-center gap-2 lg:flex">
+          {desktopNav.map((item) => (
             <li key={item.label}>
               <Link
                 href={item.href}
                 aria-current={isActive(item) ? "page" : undefined}
                 className={cn(
-                  "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  isActive(item) ? "text-ice" : "text-mist hover:text-white",
+                  "block rounded-lg border px-3.5 py-2 text-sm font-medium backdrop-blur transition-colors",
+                  isActive(item)
+                    ? "border-ice/70 bg-ice/10 text-ice"
+                    : "border-mist/20 bg-white/5 text-mist hover:border-mist/60 hover:text-white",
                 )}
               >
                 {item.label}
-                <span
-                  aria-hidden="true"
-                  className={cn("absolute inset-x-3 -bottom-0.5 h-px bg-ice transition-opacity", isActive(item) ? "opacity-100" : "opacity-0")}
-                />
               </Link>
             </li>
           ))}

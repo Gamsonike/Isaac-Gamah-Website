@@ -17,11 +17,15 @@
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
   --animate-dash: dash 14s linear infinite;
   --animate-marquee: marquee 40s linear infinite;
 
+  @keyframes rise {
+    from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  }
   @keyframes drift {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(14px, -10px, 0); }
@@ -49,6 +53,17 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+/* Home opens on a dark hero: keep the first screen dark while the page fades in. */
+body:has(#home) {
+  background: linear-gradient(var(--color-midnight) 100svh, var(--color-soft) 100svh);
+}
+
+/* Fade the lower edge of the hero wave into Midnight. */
+.hero-wave {
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
 }
 
 h1, h2, h3, h4 {
