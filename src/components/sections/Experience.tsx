@@ -41,14 +41,14 @@ export function Experience() {
                   {labels[e.kind]}
                   {e.date ? ` · ${e.date}` : ""}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold text-midnight sm:text-xl">{e.title}</h3>
+                <h3 className="mt-2 text-lg font-semibold text-white sm:text-xl">{e.title}</h3>
                 {e.organisation && <p className="mt-1 text-sm font-medium text-deep-700">{e.organisation}</p>}
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/75 sm:text-base">{e.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-fg/75 sm:text-base">{e.description}</p>
               </Reveal>
             </li>
           ))}
         </ol>
-        <p className="mt-10 max-w-3xl rounded-xl border border-dashed border-deep/40 bg-white p-4 text-sm text-charcoal/70">{experienceNote}</p>
+        <p className="mt-10 max-w-3xl rounded-xl border border-dashed border-deep/40 bg-midnight p-4 text-sm text-fg/70">{experienceNote}</p>
       </Container>
     </section>
   );

@@ -50,7 +50,6 @@ const cardMedia: Record<string, { modifier: string; src: string; width: number; 
 export function Expertise() {
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="on-light relative overflow-hidden bg-soft py-20 sm:py-28">
-      <div aria-hidden="true" className="bg-grid-light absolute inset-0 opacity-60" />
       <Container className="relative">
         <SectionHeading
           id="expertise-title"
@@ -86,7 +85,7 @@ export function Expertise() {
 
                     <div className="expertise-card__body">
                       <div className="flex items-start justify-between gap-4">
-                        <span className="expertise-card__icon inline-flex items-center justify-center rounded-xl bg-midnight-700 text-ice ring-4 transition-colors group-hover:bg-ice group-hover:text-midnight">
+                        <span className="expertise-card__icon inline-flex items-center justify-center rounded-xl bg-midnight-700 text-ice ring-4 transition-colors group-hover:bg-ice group-hover:text-white">
                           {icons[e.icon]}
                         </span>
                         <span aria-hidden="true" className="mt-4 font-display text-5xl font-semibold text-white/10 transition-colors group-hover:text-white/20">

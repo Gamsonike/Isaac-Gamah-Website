@@ -4,7 +4,7 @@ export function TechMarquee() {
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
       {techStrip.map((t) => (
-        <li key={t} className="flex items-center gap-10 font-mono text-sm text-midnight">
+        <li key={t} className="flex items-center gap-10 font-mono text-sm text-white">
           {t}
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-midnight/40" />
         </li>

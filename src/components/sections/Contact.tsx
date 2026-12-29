@@ -19,7 +19,6 @@ export function Contact() {
         objectPosition="75% center"
         mask="radial-gradient(ellipse 70% 100% at 90% 50%, #000 15%, transparent 75%)"
       />
-      <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
       <Container className="relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal>
           <Eyebrow tone="dark">Contact</Eyebrow>

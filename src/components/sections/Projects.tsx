@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 
 export function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="on-light bg-white py-20 sm:py-28">
+    <section id="projects" aria-labelledby="projects-title" className="on-light bg-midnight py-20 sm:py-28">
       <Container>
         <SectionHeading
           id="projects-title"

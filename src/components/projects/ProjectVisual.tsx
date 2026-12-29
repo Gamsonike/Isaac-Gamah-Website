@@ -1,6 +1,6 @@
 import type { ProjectVisualKind } from "@/content/projects";
 
-const C = { bg: "#0B2E33", panel: "#123C42", line: "#4F7C82", mist: "#93B1B5", ice: "#B8E3E9" };
+const C = { bg: "#0a0a0a", panel: "#161616", line: "#4F7C82", mist: "#93B1B5", ice: "#B8E3E9" };
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (

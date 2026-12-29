@@ -35,10 +35,10 @@ export function SectionHeading({
   return (
     <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
-      <h2 id={id} className={cn("mt-4 text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.75rem]", tone === "dark" ? "text-white" : "text-midnight")}>
+      <h2 id={id} className={cn("mt-4 text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.75rem]", tone === "dark" ? "text-white" : "text-white")}>
         {title}
       </h2>
-      {intro && <p className={cn("mt-5 text-base leading-relaxed sm:text-lg", tone === "dark" ? "text-mist" : "text-charcoal/75")}>{intro}</p>}
+      {intro && <p className={cn("mt-5 text-base leading-relaxed sm:text-lg", tone === "dark" ? "text-mist" : "text-fg/75")}>{intro}</p>}
     </Reveal>
   );
 }

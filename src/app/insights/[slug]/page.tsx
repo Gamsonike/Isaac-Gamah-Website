@@ -48,9 +48,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           </div>
         </Container>
       </section>
-      <article className="on-light bg-white py-14 sm:py-20">
+      <article className="on-light bg-midnight py-14 sm:py-20">
         <Container>
-          <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-charcoal/85">
+          <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-fg/85">
             <PostBody blocks={post.body} />
           </div>
         </Container>

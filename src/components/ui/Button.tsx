@@ -6,16 +6,16 @@ type Variant = "primary" | "secondary" | "ghost-dark" | "ghost-light";
 
 const variants: Record<Variant, string> = {
   // On dark (Midnight) backgrounds
-  primary: "bg-ice text-midnight hover:bg-white",
-  secondary: "border border-mist/50 text-white hover:border-ice hover:bg-white/5",
+  primary: "bg-white text-black hover:bg-ice",
+  secondary: "border border-white/60 text-white hover:border-white hover:bg-white/10",
   // On light backgrounds
-  "ghost-dark": "bg-midnight text-white hover:bg-midnight-700",
-  "ghost-light": "border border-deep/40 text-midnight hover:border-deep hover:bg-deep/5",
+  "ghost-dark": "bg-[#e6e6e6] text-black hover:bg-ice",
+  "ghost-light": "border border-line text-white hover:border-ice",
 };
 
 export function buttonClasses(variant: Variant = "primary", className?: string) {
   return cn(
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors duration-200",
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200",
     variants[variant],
     variant.endsWith("light") || variant === "ghost-dark" ? "focus-dark" : "",
     className,

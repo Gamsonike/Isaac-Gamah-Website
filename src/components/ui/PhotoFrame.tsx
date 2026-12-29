@@ -35,7 +35,7 @@ export function PhotoFrame({ variant = "featured" }: { variant?: "featured" | "c
           )}
         </div>
         <figcaption>
-          <span className="block font-display text-base font-semibold text-midnight">{site.name}</span>
+          <span className="block font-display text-base font-semibold text-white">{site.name}</span>
           <span className="mt-1 block font-mono text-[11px] text-deep-700">{role}</span>
           <span className="mt-3 block font-mono text-[11px] tracking-[0.16em] text-deep">{site.tagline}</span>
         </figcaption>
@@ -65,7 +65,6 @@ export function PhotoFrame({ variant = "featured" }: { variant?: "featured" | "c
           />
         ) : (
           <>
-            <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
             <div className="relative flex h-full flex-col items-center justify-center gap-5 p-8 text-center text-white">
               <LogoMark className="h-24 w-24" title="IG monogram" />
               <div>
@@ -80,8 +79,8 @@ export function PhotoFrame({ variant = "featured" }: { variant?: "featured" | "c
         )}
       </div>
 
-      <figcaption className="absolute -bottom-5 left-1/2 w-[88%] -translate-x-1/2 rounded-xl bg-white px-4 py-3 text-center shadow-lg ring-1 ring-line">
-        <span className="block font-display text-sm font-semibold text-midnight">{site.name}</span>
+      <figcaption className="absolute -bottom-5 left-1/2 w-[88%] -translate-x-1/2 rounded-xl bg-midnight px-4 py-3 text-center shadow-lg ring-1 ring-line">
+        <span className="block font-display text-sm font-semibold text-white">{site.name}</span>
         <span className="block font-mono text-[11px] text-deep-700">{role}</span>
       </figcaption>
     </figure>

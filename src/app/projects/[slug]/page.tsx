@@ -38,7 +38,6 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   return (
     <main id="main">
       <section className={`relative overflow-hidden bg-midnight pt-14 text-white sm:pt-20 ${project.image ? "pb-28 sm:pb-40" : "pb-14 sm:pb-20"}`}>
-        <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
         <Container className="relative">
           <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-white">
             <ArrowLeft size={16} aria-hidden="true" /> All projects
@@ -66,7 +65,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       </section>
 
       {project.image && (
-        <section aria-label="Product preview" className="on-light relative -mt-20 bg-[linear-gradient(to_bottom,transparent_5rem,#fff_5rem)] sm:-mt-32 sm:bg-[linear-gradient(to_bottom,transparent_8rem,#fff_8rem)]">
+        <section aria-label="Product preview" className="on-light relative -mt-20 bg-[linear-gradient(to_bottom,transparent_5rem,#000_5rem)] sm:-mt-32 sm:bg-[linear-gradient(to_bottom,transparent_8rem,#000_8rem)]">
           <Container>
             <figure className="mx-auto max-w-6xl">
               <ProjectScreenshot image={project.image} title={project.title} zoomable priority sizes="(min-width: 1280px) 1152px, 100vw" />
@@ -76,11 +75,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      <section className={`on-light bg-white pb-16 sm:pb-20 ${project.image ? "pt-12 sm:pt-16" : "pt-16 sm:pt-20"}`}>
+      <section className={`on-light bg-midnight pb-16 sm:pb-20 ${project.image ? "pt-12 sm:pt-16" : "pt-16 sm:pt-20"}`}>
         <Container className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr]">
           <div>
-            <h2 className="text-2xl font-semibold text-midnight">Overview</h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-charcoal/80">
+            <h2 className="text-2xl font-semibold text-white">Overview</h2>
+            <div className="mt-5 space-y-4 leading-relaxed text-fg/80">
               {project.details.map((d) => <p key={d}>{d}</p>)}
             </div>
             {project.notice && (
@@ -91,31 +90,31 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 {project.problem && (
                   <div className="rounded-2xl border border-line bg-soft p-6">
                     <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-deep-700">The problem</h2>
-                    <p className="mt-3 leading-relaxed text-charcoal/80">{project.problem}</p>
+                    <p className="mt-3 leading-relaxed text-fg/80">{project.problem}</p>
                   </div>
                 )}
                 {project.solution && (
-                  <div className="rounded-2xl border border-deep/30 bg-white p-6">
+                  <div className="rounded-2xl border border-deep/30 bg-midnight p-6">
                     <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-deep-700">The solution</h2>
-                    <p className="mt-3 leading-relaxed text-charcoal/80">{project.solution}</p>
+                    <p className="mt-3 leading-relaxed text-fg/80">{project.solution}</p>
                   </div>
                 )}
               </div>
             )}
-            <h2 className="mt-12 text-2xl font-semibold text-midnight">{project.featuresLabel}</h2>
+            <h2 className="mt-12 text-2xl font-semibold text-white">{project.featuresLabel}</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {project.features.map((f) => (
-                <li key={f} className="flex items-start gap-3 text-charcoal/85">
+                <li key={f} className="flex items-start gap-3 text-fg/85">
                   <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-deep" aria-hidden="true" /> {f}
                 </li>
               ))}
             </ul>
             {project.role && (
               <>
-                <h2 className="mt-12 text-2xl font-semibold text-midnight">My role and contribution</h2>
+                <h2 className="mt-12 text-2xl font-semibold text-white">My role and contribution</h2>
                 <ul className="mt-5 space-y-3">
                   {project.role.map((r) => (
-                    <li key={r} className="flex items-start gap-3 leading-relaxed text-charcoal/85">
+                    <li key={r} className="flex items-start gap-3 leading-relaxed text-fg/85">
                       <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-deep" /> {r}
                     </li>
                   ))}
@@ -129,14 +128,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               {project.stack.map((s) => <li key={s}><Tag>{s}</Tag></li>)}
             </ul>
             <h2 className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-deep-700">Status</h2>
-            <p className="mt-3 text-sm text-charcoal/85">{project.status}</p>
+            <p className="mt-3 text-sm text-fg/85">{project.status}</p>
           </aside>
         </Container>
       </section>
 
       <section className="bg-soft py-12">
         <Container className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="text-charcoal/75">Next project</p>
+          <p className="text-fg/75">Next project</p>
           <ButtonLink href={`/projects/${next.slug}`} variant="ghost-dark">
             {next.title} <ArrowRight size={16} aria-hidden="true" />
           </ButtonLink>

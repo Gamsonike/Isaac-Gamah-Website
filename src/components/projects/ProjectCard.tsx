@@ -25,7 +25,7 @@ export function StatusBadge({ status, tone = "light" }: { status: string; tone?:
 export function ProjectCard({ project }: { project: Project }) {
   const href = `/projects/${project.slug}`;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-deep/40 hover:shadow-xl hover:shadow-midnight/10">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-midnight shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-deep/40 hover:shadow-xl hover:shadow-midnight/10">
       <div className="p-3 pb-0">
         {project.image ? (
           <ProjectScreenshot image={project.image} title={project.title} sizes="(min-width: 768px) 560px, 100vw" />
@@ -38,8 +38,8 @@ export function ProjectCard({ project }: { project: Project }) {
           <span className="font-mono text-xs text-deep-700">PROJECT {project.number}</span>
           <StatusBadge status={project.status} />
         </div>
-        <h3 className="mt-4 text-xl font-semibold text-midnight">{project.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-charcoal/75">{project.description}</p>
+        <h3 className="mt-4 text-xl font-semibold text-white">{project.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-fg/75">{project.description}</p>
         {project.notice && (
           <p className="mt-4 rounded-lg border border-deep/25 bg-soft px-3 py-2 text-xs leading-relaxed text-deep-700">{project.notice}</p>
         )}

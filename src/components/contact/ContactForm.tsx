@@ -76,10 +76,10 @@ export function ContactForm() {
 
   const field = (name: keyof Fields) =>
     cn(
-      "mt-2 block min-h-12 w-full rounded-lg border bg-white px-4 py-3 text-base text-charcoal placeholder:text-charcoal/40 focus:border-deep focus:outline-none focus:ring-2 focus:ring-deep/30",
+      "mt-2 block min-h-12 w-full rounded-lg border bg-midnight px-4 py-3 text-base text-fg placeholder:text-fg/40 focus:border-deep focus:outline-none focus:ring-2 focus:ring-deep/30",
       errors[name] ? "border-red-700" : "border-mist/60",
     );
-  const label = "block text-sm font-medium text-midnight";
+  const label = "block text-sm font-medium text-white";
   const err = (name: keyof Fields) =>
     errors[name] ? (
       <p id={`${uid}-${name}-err`} className="mt-1.5 text-sm text-red-800">{errors[name]}</p>
@@ -121,20 +121,20 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-midnight px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-midnight-700 disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-ice px-6 py-3 text-sm font-semibold text-midnight transition-colors hover:bg-white disabled:opacity-60 sm:w-auto"
       >
         {status.kind === "sending" ? "Sending..." : "Send message"} <Send size={16} aria-hidden="true" />
       </button>
 
       <div role="status" aria-live="polite" className="mt-5 empty:hidden">
         {status.kind === "success" && (
-          <p className="rounded-lg border border-deep/40 bg-white p-4 text-sm text-midnight">{status.text}</p>
+          <p className="rounded-lg border border-deep/40 bg-midnight p-4 text-sm text-white">{status.text}</p>
         )}
       </div>
       <div role="alert" className="mt-5 empty:hidden">
-        {status.kind === "error" && <p className="rounded-lg border border-red-700/50 bg-white p-4 text-sm text-red-800">{status.text}</p>}
+        {status.kind === "error" && <p className="rounded-lg border border-red-700/50 bg-midnight p-4 text-sm text-red-800">{status.text}</p>}
       </div>
-      <p className="mt-4 text-xs text-charcoal/60">
+      <p className="mt-4 text-xs text-fg/60">
         {site.contactEndpoint
           ? "Your message is sent securely to Isaac."
           : "This form opens your email app with the message prefilled. Nothing is stored on this website."}

@@ -1,31 +1,28 @@
 @import "tailwindcss";
 
-/* Winter Chill brand system */
+/* Black, clean sans, pill buttons. Teal accent from the Winter Chill brand. */
 @theme {
-  --color-midnight: #0b2e33;
-  --color-midnight-700: #123c42;
-  --color-midnight-900: #072125;
+  --color-midnight: #000000;
+  --color-midnight-700: #161616;
+  --color-midnight-900: #000000;
   --color-deep: #4f7c82;
-  --color-deep-700: #3f686d;
-  --color-mist: #93b1b5;
+  --color-deep-700: #8fc7cf;
+  --color-mist: #8a8a8a;
   --color-ice: #b8e3e9;
-  --color-soft: #f5f8f8;
-  --color-charcoal: #172629;
-  --color-line: #e6eeee;
+  --color-soft: #0a0a0a;
+  --color-charcoal: #0e0e0e;
+  --color-fg: #dddddd;
+  --color-line: #2a2a2a;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
   --animate-dash: dash 14s linear infinite;
   --animate-marquee: marquee 40s linear infinite;
 
-  @keyframes rise {
-    from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  }
   @keyframes drift {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(14px, -10px, 0); }
@@ -49,27 +46,15 @@ html {
 
 body {
   background: var(--color-soft);
-  color: var(--color-charcoal);
+  color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
-/* Home opens on a dark hero: keep the first screen dark while the page fades in. */
-body:has(#home) {
-  background: linear-gradient(var(--color-midnight) 100svh, var(--color-soft) 100svh);
-}
-
-/* Fade the lower edge of the hero wave into Midnight. */
-.hero-wave {
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
-}
-
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
+  }
 
 section[id], main[id] {
   scroll-margin-top: 5rem;
@@ -85,34 +70,14 @@ section[id], main[id] {
   outline-offset: 3px;
   border-radius: 4px;
 }
-.on-light :focus-visible,
-.focus-dark:focus-visible {
-  outline-color: var(--color-deep-700);
-}
-
-/* Technical grid backgrounds */
-.bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(147 177 181 / 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(147 177 181 / 0.09) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 100%);
-}
-.bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(79 124 130 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(79 124 130 / 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
 
 /* Expertise cards: image banner on top, dark body below.
    Tweak here: body colour, banner ratio, tint colour/opacity, radius, icon size, hover. */
 .expertise-card {
-  --card-bg: var(--color-charcoal);    /* body background (#172629) */
+  --card-bg: var(--color-charcoal);    /* body background */
   --card-radius: 20px;
   --card-banner-ratio: 2 / 1;          /* mobile: a little shorter */
-  --card-tint-rgb: 11 46 51;           /* brand Midnight #0B2E33 */
+  --card-tint-rgb: 0 0 0;
   --card-tint-opacity: 0.18;
   --card-img-saturate: 0.9;
   --card-img-position: 50% 50%;        /* overridden per card below */

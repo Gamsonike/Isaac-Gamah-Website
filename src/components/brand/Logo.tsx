@@ -12,7 +12,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
       aria-hidden={title ? undefined : true}
       fill="none"
     >
-      <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0B2E33" stroke="#4F7C82" strokeWidth="1.5" />
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#000000" stroke="#4F7C82" strokeWidth="1.5" />
       {/* I */}
       <path d="M15 18h12M21 18v28M15 46h12" stroke="#B8E3E9" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
       {/* G */}
@@ -27,7 +27,7 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
     <span className={cn("inline-flex items-center gap-3", className)}>
       <LogoMark className="h-10 w-10" />
       <span className="flex flex-col leading-none">
-        <span className={cn("font-display text-sm font-semibold tracking-[0.18em]", tone === "dark" ? "text-white" : "text-midnight")}>
+        <span className={cn("font-display text-sm font-semibold tracking-[0.18em]", tone === "dark" ? "text-white" : "text-white")}>
           {site.brand}
         </span>
         <span className={cn("mt-1 font-mono text-[10px] tracking-[0.14em]", tone === "dark" ? "text-mist" : "text-deep-700")}>

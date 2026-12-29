@@ -11,7 +11,6 @@ export function Footer() {
   const social = "inline-flex h-11 w-11 items-center justify-center rounded-lg border border-mist/25 text-mist transition-colors hover:border-ice hover:text-ice";
   return (
     <footer className="relative overflow-hidden bg-midnight text-mist">
-      <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
       <Container className="relative py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

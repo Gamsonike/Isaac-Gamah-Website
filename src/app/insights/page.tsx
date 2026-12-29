@@ -16,7 +16,6 @@ export default function InsightsPage() {
   return (
     <main id="main">
       <section className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
-        <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
         <Container className="relative">
           <Eyebrow tone="dark">Insights</Eyebrow>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">Notes on building and securing technology.</h1>

@@ -16,15 +16,15 @@ const icons: Record<AboutFacet["icon"], ReactNode> = {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="on-light bg-white py-20 sm:py-28">
+    <section id="about" aria-labelledby="about-title" className="on-light bg-midnight py-20 sm:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <Reveal>
             <Eyebrow>About</Eyebrow>
-            <h2 id="about-title" className="mt-4 text-3xl font-semibold leading-tight text-midnight sm:text-4xl lg:text-[2.75rem]">
+            <h2 id="about-title" className="mt-4 text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
               {aboutHeading}
             </h2>
-            <div className="mt-7 space-y-5 text-base leading-relaxed text-charcoal/80 sm:text-lg">
+            <div className="mt-7 space-y-5 text-base leading-relaxed text-fg/80 sm:text-lg">
               {aboutParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -36,9 +36,9 @@ export function About() {
             <ol className="mt-10 border-l border-deep/30 pl-6" aria-label="Professional journey">
               {journey.map((j) => (
                 <li key={j.title} className="relative pb-6 last:pb-0">
-                  <span aria-hidden="true" className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-deep bg-white" />
-                  <h3 className="font-display text-sm font-semibold text-midnight">{j.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{j.text}</p>
+                  <span aria-hidden="true" className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-deep bg-midnight" />
+                  <h3 className="font-display text-sm font-semibold text-white">{j.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-fg/70">{j.text}</p>
                 </li>
               ))}
             </ol>
@@ -51,8 +51,8 @@ export function About() {
               <Reveal delay={(i % 3) * 0.07} className="h-full">
                 <div className="h-full rounded-2xl border border-line bg-soft p-6 transition-all hover:-translate-y-0.5 duration-300 hover:border-deep/40">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-midnight text-ice">{icons[f.icon]}</span>
-                  <h3 className="mt-4 font-display text-base font-semibold text-midnight">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal/75">{f.text}</p>
+                  <h3 className="mt-4 font-display text-base font-semibold text-white">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-fg/75">{f.text}</p>
                 </div>
               </Reveal>
             </li>

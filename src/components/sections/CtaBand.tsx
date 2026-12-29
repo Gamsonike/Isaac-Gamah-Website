@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 
 export function CtaBand() {
   return (
-    <section aria-labelledby="cta-title" className="on-light bg-white px-5 py-16 sm:px-8 sm:py-20">
+    <section aria-labelledby="cta-title" className="on-light bg-midnight px-5 py-16 sm:px-8 sm:py-20">
       <Container className="p-0">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-midnight px-6 py-14 text-center text-white sm:px-14 sm:py-16">
@@ -19,7 +19,6 @@ export function CtaBand() {
               objectPosition="75% center"
               mask="radial-gradient(ellipse 85% 100% at 85% 50%, #000 15%, transparent 75%)"
             />
-            <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
             <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-ice/15 blur-3xl" />
             <div className="relative">
               <p className="font-mono text-xs tracking-[0.22em] text-ice">{site.tagline}</p>

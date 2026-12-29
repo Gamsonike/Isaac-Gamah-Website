@@ -10,8 +10,8 @@ export function InsightsEmpty() {
   return (
     <div className="rounded-2xl border border-dashed border-deep/40 bg-soft p-8 text-center sm:p-12">
       <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-midnight text-ice"><PenLine size={22} aria-hidden="true" /></span>
-      <h3 className="mt-5 text-xl font-semibold text-midnight">First articles are on the way.</h3>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-charcoal/70">
+      <h3 className="mt-5 text-xl font-semibold text-white">First articles are on the way.</h3>
+      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-fg/70">
         No articles have been published yet. Writing will cover the topics below as it is published.
       </p>
       <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Planned topics">
@@ -24,7 +24,7 @@ export function InsightsEmpty() {
 export function Insights() {
   const posts = getAllPosts().slice(0, 3);
   return (
-    <section id="insights" aria-labelledby="insights-title" className="on-light bg-white py-20 sm:py-28">
+    <section id="insights" aria-labelledby="insights-title" className="on-light bg-midnight py-20 sm:py-28">
       <Container>
         <SectionHeading
           id="insights-title"

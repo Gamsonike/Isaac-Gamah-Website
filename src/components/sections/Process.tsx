@@ -23,7 +23,6 @@ export function Process() {
         objectPosition="30% center"
         mask="radial-gradient(ellipse 70% 100% at 12% 50%, #000 15%, transparent 75%)"
       />
-      <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
       <Container className="relative">
         <SectionHeading id="process-title" tone="dark" align="center" eyebrow="How I Work" title={processHeading} />
         <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">

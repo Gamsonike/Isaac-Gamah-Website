@@ -67,8 +67,8 @@ export function Header() {
         "sticky top-0 z-50 border-b transition-colors duration-300",
         scrolled || open
           ? "border-mist/15 bg-midnight/95 backdrop-blur"
-          : // Over the home hero the bar is clear so the wave shows through; other pages have light backgrounds.
-            cn("border-transparent", pathname === "/" ? "bg-transparent" : "bg-midnight"),
+          : // Clear at the top so the particle field shows through on the home page.
+            "border-transparent bg-transparent",
       )}
     >
       <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
@@ -83,10 +83,10 @@ export function Header() {
                 href={item.href}
                 aria-current={isActive(item) ? "page" : undefined}
                 className={cn(
-                  "block rounded-lg border px-3.5 py-2 text-sm font-medium backdrop-blur transition-colors",
+                  "block rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                   isActive(item)
-                    ? "border-ice/70 bg-ice/10 text-ice"
-                    : "border-mist/20 bg-white/5 text-mist hover:border-mist/60 hover:text-white",
+                    ? "bg-white/10 text-white"
+                    : "text-white/75 hover:text-white",
                 )}
               >
                 {item.label}
@@ -95,7 +95,7 @@ export function Header() {
           ))}
         </ul>
 
-        <Link href="/#contact" className="hidden min-h-11 items-center rounded-lg bg-ice px-5 text-sm font-semibold text-midnight transition-colors hover:bg-white xl:inline-flex">
+        <Link href="/#contact" className="hidden min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-black transition-colors hover:bg-ice xl:inline-flex">
           Let&apos;s Connect
         </Link>
 
