@@ -170,6 +170,84 @@ export const projects: Project[] = [
       caption: "Group dashboard: this month's collector, pot progress, payout due date and each member's contribution status.",
     },
   },
+  {
+    slug: "bookryx",
+    number: "06",
+    title: "BOOKRYX",
+    tagline: "Clinic intake forms and appointment readiness (AnchorCare ERP)",
+    description:
+      "A clinic front-desk web app that gets intake forms completed before the visit, including for clients who have no phone of their own.",
+    details: [
+      "BOOKRYX, shown in the app as AnchorCare ERP, gives each service its own intake form and tracks every appointment from payment to form dispatch to completed answers.",
+      "Staff can see at a glance which forms came back early, which are still waiting and which are held until payment is recorded. Every step is written to an audit log.",
+      "The screenshot shows the app loaded with its built-in sample data. The people in it are fictional.",
+    ],
+    problem:
+      "Intake paperwork filled in at the front desk slows every visit, and sending a form by text does not work for clients with no phone or a shared one.",
+    solution:
+      "Each booking anchors the record. The form can go out as a link, a printed QR slip or through an alternate contact, or staff can fill it in with the client. Walk-ins are matched by booking reference, ID number or name and date of birth, never by name alone.",
+    featuresLabel: "Key features",
+    features: [
+      "A separate intake form for each service",
+      "Form links sent from the staff phone by SMS",
+      "Printable QR token slips",
+      "Alternate contacts for clients without a phone",
+      "Tiered identity matching with in-person confirmation",
+      "Payment status tracking before dispatch",
+      "Dispatch and channel audit log",
+      "Google sign-in with per-staff data access rules",
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Firebase Authentication", "Cloud Firestore"],
+    status: "Working Prototype",
+    visual: "toolkit",
+    image: {
+      src: "/images/projects/bookryx.png",
+      width: 1920,
+      height: 1020,
+      alt: "BOOKRYX overview screen showing form readiness counts, a table of appointments with payment and form status, and the channels used to complete intake.",
+      caption: "Form readiness overview, shown with fictional sample data.",
+    },
+    github: "https://github.com/Gamsonike/BOOKRYX",
+  },
+  {
+    slug: "commoncard",
+    number: "07",
+    title: "CommonCard",
+    tagline: "Digital customer loyalty and retention cards",
+    description:
+      "A loyalty platform where one customer wallet holds separate stamp and points cards for many independent businesses.",
+    details: [
+      "CommonCard has four workspaces: a customer wallet, a business owner dashboard, a staff validation screen and a platform admin console.",
+      "A scan on its own earns nothing. Staff verify each purchase before stamps or points are credited, and every change is recorded in a ledger.",
+      "This is a working prototype with its own API and file-based storage. The screenshot shows built-in demo data, and the people and businesses in it are sample records.",
+    ],
+    problem:
+      "Paper stamp cards get lost and easily forged, and small businesses learn little from them about who comes back.",
+    solution:
+      "Customers carry one identity with a short-lived QR code. Each business runs its own programme and sees only its own customers, with analytics on repeat purchases, spend and referrals.",
+    featuresLabel: "Key features",
+    features: [
+      "Visit, points and hybrid loyalty programmes",
+      "Signed customer QR codes that expire quickly",
+      "Staff-verified purchases and reward redemption",
+      "Referrals and campaigns",
+      "Catalogue with rule-based cross-selling",
+      "Branch-level analytics",
+      "Role-based access with separation between businesses",
+      "Per-channel marketing consent",
+    ],
+    stack: ["React", "TypeScript", "Express", "Zod", "Tailwind CSS", "Recharts"],
+    status: "Working Prototype",
+    visual: "shop",
+    image: {
+      src: "/images/projects/commoncard.png",
+      width: 1920,
+      height: 1020,
+      alt: "CommonCard customer wallet showing loyalty cards for a wellness centre, a coffee roaster and a grooming club, with visit stamps, points and ready rewards.",
+      caption: "Customer wallet with cards from several businesses, shown with demo data.",
+    },
+    github: "https://github.com/Gamsonike/Digital-Customer-Loyalty-Retention-Card",
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
