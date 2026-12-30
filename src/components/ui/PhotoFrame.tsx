@@ -44,7 +44,7 @@ export function PhotoFrame({ variant = "featured" }: { variant?: "featured" | "c
   }
 
   return (
-    <figure className="relative mx-auto w-full max-w-sm">
+    <figure className="relative w-full">
       {/* offset outline */}
       <span aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[1.75rem] border-2 border-deep/50" />
       {/* corner brackets */}
@@ -57,8 +57,8 @@ export function PhotoFrame({ variant = "featured" }: { variant?: "featured" | "c
             src={src}
             alt={alt}
             fill
-            priority
-            sizes="(min-width: 1024px) 24rem, 90vw"
+            preload
+            sizes="(min-width: 1280px) 26rem, 24rem"
             unoptimized={basePath !== ""}
             className="object-cover"
             style={{ objectPosition }}
