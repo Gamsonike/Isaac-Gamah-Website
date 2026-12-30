@@ -248,6 +248,71 @@ export const projects: Project[] = [
     },
     github: "https://github.com/Gamsonike/Digital-Customer-Loyalty-Retention-Card",
   },
+  {
+    slug: "presently-staff-attendance",
+    number: "08",
+    title: "Presently",
+    tagline: "Staff attendance by QR code, on your own server",
+    description:
+      "A self-hosted attendance system where staff sign in and out by scanning a rotating entrance QR code with their own phone.",
+    details: [
+      "Presently records sign-ins and sign-outs, flags lateness and overtime, and gives managers and HR a live dashboard and monthly reports.",
+      "It runs on the organisation's own server. The public repository holds the product website, and the screenshot shows fictional demo data.",
+    ],
+    featuresLabel: "Key features",
+    features: [
+      "Rotating entrance QR code with optional location check",
+      "Live attendance dashboard",
+      "Late and overtime tracking",
+      "Shifts, rosters and departments",
+      "Correction requests with approval",
+      "CSV, Excel and PDF reports",
+      "Role-based access and audit log",
+      "Two-step login for admin and HR accounts",
+    ],
+    stack: ["JavaScript", "Node.js", "SQLite", "Docker"],
+    status: "Built",
+    visual: "toolkit",
+    image: {
+      src: "/images/projects/staff-attendance.png",
+      width: 1440,
+      height: 900,
+      alt: "Presently attendance dashboard showing 22 of 25 staff present, with counts for absent, on time, late and working now.",
+      caption: "Attendance dashboard, shown with fictional demo data.",
+    },
+    github: "https://github.com/Gamsonike/Staff-attendance-website",
+  },
+  {
+    slug: "mdigicad",
+    number: "09",
+    title: "mDigicad",
+    tagline: "Digital membership and community management",
+    description:
+      "A mobile app that gives members of churches, associations, clubs and other organisations a digital membership identity.",
+    details: [
+      "mDigicad is a Flutter app backed by Supabase. Members join organisations and keep a digital card with a membership number for each one.",
+      "It is still in development. QR verification, contributions and payments are not available yet. The screens show fictional sample data.",
+    ],
+    featuresLabel: "Key features",
+    features: [
+      "Account sign-up, sign-in and password recovery",
+      "Organisation registration",
+      "Membership applications and approval",
+      "Member management for administrators",
+      "Digital membership card",
+      "Membership numbers per organisation",
+    ],
+    stack: ["Flutter", "Dart", "Supabase", "Riverpod"],
+    status: "In Development",
+    visual: "mobile",
+    image: {
+      src: "/images/projects/mdigicad.png",
+      width: 1920,
+      height: 1020,
+      alt: "Two mDigicad phone screens: the member home screen with an identity card, and the digital card with an organisation membership number.",
+      caption: "Member home and digital card, shown with fictional sample data.",
+    },
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
